@@ -115,13 +115,13 @@ void sound_card_render(int16_t *out, uint16_t frames) {
 
 sound_card_stats_t sound_card_get_stats(void) {
     sound_card_stats_t const stats = {
-        .stream_open = stream_open,
-        .playing = playing,
-        .mute = mute,
-        .volume = volume,
-        .level_min = (level_max == 0) ? 0 : level_min / AUDIO_BYTES_PER_FRAME,
-        .level_max = level_max / AUDIO_BYTES_PER_FRAME,
-        .underruns = underruns,
+            .stream_open = stream_open,
+            .playing = playing,
+            .mute = mute,
+            .volume = volume,
+            .level_min = (level_max == 0) ? 0 : level_min / AUDIO_BYTES_PER_FRAME,
+            .level_max = level_max / AUDIO_BYTES_PER_FRAME,
+            .underruns = underruns,
     };
     level_min = UINT16_MAX;
     level_max = 0;
@@ -174,9 +174,10 @@ static bool clock_get_request(uint8_t rhport, audio20_control_request_t const *r
         return tud_audio_buffer_and_schedule_control_xfer(rhport, raw, &cur, sizeof(cur));
     }
     if (request->bControlSelector == AUDIO20_CS_CTRL_SAM_FREQ && request->bRequest == AUDIO20_CS_REQ_RANGE) {
-        audio20_control_range_4_n_t(1) range = {
-            .wNumSubRanges = 1,
-            .subrange[0] = { .bMin = AUDIO_SAMPLE_RATE, .bMax = AUDIO_SAMPLE_RATE, .bRes = 0 }
+        audio20_control_range_4_n_t(1)
+        range = {
+                .wNumSubRanges = 1,
+                .subrange[0] = { .bMin = AUDIO_SAMPLE_RATE, .bMax = AUDIO_SAMPLE_RATE, .bRes = 0 }
         };
         return tud_audio_buffer_and_schedule_control_xfer(rhport, raw, &range, sizeof(range));
     }
@@ -199,9 +200,10 @@ static bool feature_unit_get_request(uint8_t rhport, audio20_control_request_t c
         return tud_audio_buffer_and_schedule_control_xfer(rhport, raw, &cur, sizeof(cur));
     }
     if (request->bControlSelector == AUDIO20_FU_CTRL_VOLUME && request->bRequest == AUDIO20_CS_REQ_RANGE) {
-        audio20_control_range_2_n_t(1) range = {
-            .wNumSubRanges = 1,
-            .subrange[0] = { .bMin = VOLUME_MIN, .bMax = VOLUME_MAX, .bRes = VOLUME_STEP }
+        audio20_control_range_2_n_t(1)
+        range = {
+                .wNumSubRanges = 1,
+                .subrange[0] = { .bMin = VOLUME_MIN, .bMax = VOLUME_MAX, .bRes = VOLUME_STEP }
         };
         return tud_audio_buffer_and_schedule_control_xfer(rhport, raw, &range, sizeof(range));
     }
