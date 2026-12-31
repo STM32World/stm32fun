@@ -381,7 +381,7 @@ int main(void)
     MX_MBEDTLS_Init();
     /* USER CODE BEGIN 2 */
 
-    printf("\n\n\n\n--------\nApplication test\n");
+    printf("\n\n\n\n--------\nApplication test 2\n");
 
     tusb_init();
 
